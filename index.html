@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>신차 유용템 TOP 10 · 카뉴스</title>
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --green: #4ADE80;
+        --green-bg: rgb(74 222 128 / .15);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--fill);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--card);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 14px;
+      height: 40px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active { transform: scale(.97); }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .list-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      min-height: 68px;
+    }
+    .item-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--quiet);
+      flex-shrink: 0;
+    }
+    .name {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .desc {
+      margin: 4px 0 0 24px;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .sublink {
+      margin: 4px 0 0 24px;
+      font-size: 12px;
+      color: var(--faint);
+    }
+    .sublink a {
+      color: var(--quiet);
+      text-decoration: underline;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--key);
+      color: var(--on-key);
+      white-space: nowrap;
+      transition: transform 120ms ease-out;
+    }
+    .btn:active { transform: scale(.97); }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--faint);
+      line-height: 1.55;
+      padding: 4px 8px;
+    }
+    .owner-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .owner-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--quiet);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="header-card">
+      <h1 class="title">신차 출고 후 꼭 챙기는 유용템 TOP 10</h1>
+      <p class="subtitle">카뉴스 · 평범한차돌이(@carnews_today) — 더 저렴한 쪽 우선 연결</p>
+      <div class="notice">
+        이 페이지의 링크는 쿠팡 파트너스 및 네이버 브랜드커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 표기 가격은 조회 당시 기준이며 차종·옵션에 따라 달라질 수 있습니다.
+      </div>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="카테고리 필터">
+      <button class="chip active" data-cat="all">전체 10</button>
+      <button class="chip" data-cat="protect">실내 보호·수납</button>
+      <button class="chip" data-cat="drive">주행·충전</button>
+      <button class="chip" data-cat="safety">안전·겨울</button>
+    </div>
+
+    <section class="list-card" id="item-list"></section>
+
+    <p class="footer-note">
+      카매트·PPF는 내 차종과 연식 호환 여부를, 충전기는 포트별 출력·차량 전압을, 차량용 소화기는 ‘자동차 겸용’ 표기를 구매 전 꼭 확인해 주세요.
+    </p>
+
+    <div class="owner-bar">
+    </div>
+  </main>
+
+  <script>
+    const ITEMS = [
+      {
+        no: "01", cat: "protect",
+        name: "TPE 카매트 · 티오피 (토레스 EVX)",
+        desc: "차종·연식 확인 필수 · 물기·흙먼지 차단",
+        bestLabel: "쿠팡 76,260원", bestUrl: "https://link.coupang.com/a/jzV1oOQKfl",
+        altLabel: "네이버 불스원 94,000원", altUrl: "https://naver.me/xgX6OB3A"
+      },
+      {
+        no: "02", cat: "protect",
+        name: "생활보호 PPF · 클렌트 도어컵·엣지 세트",
+        desc: "차종·연식 호환 확인 · 문콕·손톱 잔기스 방어",
+        bestLabel: "쿠팡 14,360원", bestUrl: "https://link.coupang.com/a/jzVUP8lS1Y",
+        altLabel: "네이버 아반떼 CN7 17,820원", altUrl: "https://naver.me/G5kVqhy5"
+      },
+      {
+        no: "03", cat: "protect",
+        name: "접이식 트렁크 정리함 · 레토 L",
+        desc: "세차용품·우산·장바구니 깔끔 수납",
+        bestLabel: "네이버 14,900원", bestUrl: "https://naver.me/xk9m7ucc",
+        altLabel: "쿠팡 코이체 16,990원", altUrl: "https://link.coupang.com/a/jzVOhbnY5I"
+      },
+      {
+        no: "04", cat: "protect",
+        name: "시트 틈새 수납함 · 하임하이",
+        desc: "콘솔 틈새 카드·휴대폰 빠짐 방지",
+        bestLabel: "쿠팡 6,900원", bestUrl: "https://link.coupang.com/a/jzVOy6fIJg",
+        altLabel: "네이버 오토크루 20,400원", altUrl: "https://naver.me/5GcCKEPG"
+      },
+      {
+        no: "05", cat: "drive",
+        name: "맥세이프 무선충전 거치대 · 벤딕트 루나 에어로",
+        desc: "내비 쓸 때 흔들림 없이 0.5초 탈부착",
+        bestLabel: "네이버 36,900원", bestUrl: "https://naver.me/xCjSkPqW",
+        altLabel: "쿠팡 아이쉘 37,370원", altUrl: "https://link.coupang.com/a/jzVL6OAGAe"
+      },
+      {
+        no: "06", cat: "drive",
+        name: "시거잭 고속충전기 · 벤딕트 더 볼트",
+        desc: "포트별 출력·차량 전압 확인 필요",
+        bestLabel: "네이버 14,900원", bestUrl: "https://naver.me/FYrZ2LJB",
+        altLabel: "쿠팡 코드웨이 26,580원", altUrl: "https://link.coupang.com/a/jzVOTkjxoi"
+      },
+      {
+        no: "07", cat: "drive",
+        name: "우산형 앞유리 햇빛가리개 · 불스원",
+        desc: "직사광선·대시보드 변형·실내 온도 차단",
+        bestLabel: "네이버 21,000원", bestUrl: "https://naver.me/xZK0FaDc",
+        altLabel: "쿠팡 코이캐리 22,190원", altUrl: "https://link.coupang.com/a/jzVQI3uI1s"
+      },
+      {
+        no: "08", cat: "safety",
+        name: "차량용 소화기 · 불스원 이지퀵 0.7kg",
+        desc: "‘자동차 겸용’ 표기 확인 · 5인승 이상 의무 비치",
+        bestLabel: "네이버 29,900원", bestUrl: "https://naver.me/F6QK12dn",
+        altLabel: "쿠팡 동일모델 35,000원", altUrl: "https://link.coupang.com/a/jzVQ2YsgiO"
+      },
+      {
+        no: "09", cat: "safety",
+        name: "점프스타터+공기주입기 · 벤딕트 넥서스 겸용",
+        desc: "겨울철 방전·공기압 경고 한 번에 해결",
+        bestLabel: "네이버 99,000원", bestUrl: "https://naver.me/5jXSIDjd",
+        altLabel: "쿠팡 점프 149,000", altUrl: "https://link.coupang.com/a/jzVSkdnxBt"
+      },
+      {
+        no: "10", cat: "safety",
+        name: "무선 핸디 청소기 · 풀라스 FL-VC2000",
+        desc: "매트 모래·과자 부스러기 즉시 흡입",
+        bestLabel: "쿠팡 44,890원", bestUrl: "https://link.coupang.com/a/jzVHK2CWwS",
+        altLabel: "네이버 오아 65,900원", altUrl: "https://naver.me/xiL483iE"
+      }
+    ];
+
+    const listEl = document.getElementById("item-list");
+    const chips = document.querySelectorAll(".chip");
+
+    function render(cat) {
+      const filtered = cat === "all" ? ITEMS : ITEMS.filter(i => i.cat === cat);
+      listEl.innerHTML = filtered.map(item => `
+        <article class="item">
+          <div class="item-main">
+            <div class="item-top">
+              <span class="num">${item.no}</span>
+              <span class="name">${item.name}</span>
+            </div>
+            <p class="desc">${item.desc}</p>
+            <div class="sublink">다른 몰: <a href="${item.altUrl}" target="_blank" rel="noopener noreferrer">${item.altLabel}</a></div>
+          </div>
+          <div class="actions">
+            <span class="badge">더 저렴한 쪽</span>
+            <a class="btn" href="${item.bestUrl}" target="_blank" rel="noopener noreferrer">${item.bestLabel}</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        render(chip.dataset.cat);
+      });
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
