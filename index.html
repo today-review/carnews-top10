@@ -157,6 +157,12 @@
       color: var(--quiet);
       text-decoration: underline;
     }
+    .note {
+      margin: 4px 0 0 24px;
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
     .actions {
       display: flex;
       flex-direction: column;
@@ -219,9 +225,9 @@
   <main class="wrap">
     <section class="header-card">
       <h1 class="title">신차 출고 후 꼭 챙기는 유용템 TOP 10</h1>
-      <p class="subtitle">카뉴스 · 평범한차돌이(@carnews_today) — 더 저렴한 쪽 우선 연결</p>
+      <p class="subtitle">카뉴스 · 평범한차돌이(@carnews_today) — 쿠팡·네이버 가격 비교 · 대체 상품 포함</p>
       <div class="notice">
-        이 페이지의 링크는 쿠팡 파트너스 및 네이버 브랜드커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 표기 가격은 조회 당시 기준이며 차종·옵션에 따라 달라질 수 있습니다.
+        이 페이지의 링크는 쿠팡 파트너스 및 네이버 브랜드커넥트 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 표기 가격은 조회 당시 기준(개인 쿠폰 제외)이며 차종·옵션에 따라 달라질 수 있습니다.
       </div>
     </section>
 
@@ -235,7 +241,7 @@
     <section class="list-card" id="item-list"></section>
 
     <p class="footer-note">
-      카매트·PPF는 내 차종과 연식 호환 여부를, 충전기는 포트별 출력·차량 전압을, 차량용 소화기는 ‘자동차 겸용’ 표기를 구매 전 꼭 확인해 주세요.
+      카매트·PPF는 내 차종과 연식 호환 여부를, 충전기는 포트별 출력·차량 전압을, 차량용 소화기는 ‘자동차 겸용’ 표기와 형식승인 번호를 구매 전 꼭 확인해 주세요.
     </p>
 
     <div class="owner-bar">
@@ -257,6 +263,8 @@
         no: "02", cat: "protect",
         name: "생활보호 PPF · 클렌트 도어컵·엣지 세트",
         desc: "차종·연식 호환 확인 · 문콕·손톱 잔기스 방어",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "쿠팡 14,360원", bestUrl: "https://link.coupang.com/a/jzVUP8lS1Y",
         altLabel: "네이버 아반떼 CN7 17,820원", altUrl: "https://naver.me/G5kVqhy5"
       },
@@ -264,6 +272,8 @@
         no: "03", cat: "protect",
         name: "접이식 트렁크 정리함 · 레토 L",
         desc: "세차용품·우산·장바구니 깔끔 수납",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "네이버 14,900원", bestUrl: "https://naver.me/xk9m7ucc",
         altLabel: "쿠팡 코이체 16,990원", altUrl: "https://link.coupang.com/a/jzVOhbnY5I"
       },
@@ -271,20 +281,26 @@
         no: "04", cat: "protect",
         name: "시트 틈새 수납함 · 하임하이",
         desc: "콘솔 틈새 카드·휴대폰 빠짐 방지",
-        bestLabel: "쿠팡 6,900원", bestUrl: "https://link.coupang.com/a/jzVOy6fIJg",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
+        bestLabel: "쿠팡 5,900원", bestUrl: "https://link.coupang.com/a/jzVOy6fIJg",
         altLabel: "네이버 오토크루 20,400원", altUrl: "https://naver.me/5GcCKEPG"
       },
       {
         no: "05", cat: "drive",
         name: "맥세이프 무선충전 거치대 · 벤딕트 루나 에어로",
         desc: "내비 쓸 때 흔들림 없이 0.5초 탈부착",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "네이버 36,900원", bestUrl: "https://naver.me/xCjSkPqW",
-        altLabel: "쿠팡 아이쉘 37,370원", altUrl: "https://link.coupang.com/a/jzVL6OAGAe"
+        altLabel: "쿠팡 아이쉘 41,900원", altUrl: "https://link.coupang.com/a/jzVL6OAGAe"
       },
       {
         no: "06", cat: "drive",
         name: "시거잭 고속충전기 · 벤딕트 더 볼트",
         desc: "포트별 출력·차량 전압 확인 필요",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "네이버 14,900원", bestUrl: "https://naver.me/FYrZ2LJB",
         altLabel: "쿠팡 코드웨이 26,580원", altUrl: "https://link.coupang.com/a/jzVOTkjxoi"
       },
@@ -292,27 +308,37 @@
         no: "07", cat: "drive",
         name: "우산형 앞유리 햇빛가리개 · 불스원",
         desc: "직사광선·대시보드 변형·실내 온도 차단",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "네이버 21,000원", bestUrl: "https://naver.me/xZK0FaDc",
-        altLabel: "쿠팡 코이캐리 22,190원", altUrl: "https://link.coupang.com/a/jzVQI3uI1s"
+        altLabel: "쿠팡 코이캐리 22,190원", altUrl: "https://link.coupang.com/a/jzVQI3uI1s",
+        note: "네이버 배송비 안내 상충 — 결제 전 확인 필요"
       },
       {
         no: "08", cat: "safety",
         name: "차량용 소화기 · 불스원 이지퀵 0.7kg",
-        desc: "‘자동차 겸용’ 표기 확인 · 5인승 이상 의무 비치",
+        desc: "본체 ‘자동차 겸용’ 표기·형식승인 번호 미확인",
+        badge: "더 저렴한 쪽",
         bestLabel: "네이버 29,900원", bestUrl: "https://naver.me/F6QK12dn",
-        altLabel: "쿠팡 동일모델 35,000원", altUrl: "https://link.coupang.com/a/jzVQ2YsgiO"
+        altLabel: "쿠팡 동일모델 35,000원", altUrl: "https://link.coupang.com/a/jzVQ2YsgiO",
+        note: "네이버 배송비 안내 상충 — 결제 전 확인 필요 · 차량 의무 비치용 적합 여부 미확인"
       },
       {
         no: "09", cat: "safety",
         name: "점프스타터+공기주입기 · 벤딕트 넥서스 겸용",
         desc: "겨울철 방전·공기압 경고 한 번에 해결",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "네이버 99,000원", bestUrl: "https://naver.me/5jXSIDjd",
-        altLabel: "쿠팡 점프 149,000", altUrl: "https://link.coupang.com/a/jzVSkdnxBt"
+        altLabel: "쿠팡 점프스타터 149,000원", altUrl: "https://link.coupang.com/a/jzVSkdnxBt",
+        note: "쿠팡 점프스타터는 공기주입 기능 미확인"
       },
       {
         no: "10", cat: "safety",
         name: "무선 핸디 청소기 · 풀라스 FL-VC2000",
         desc: "매트 모래·과자 부스러기 즉시 흡입",
+        badge: "대체 상품",
+        altPrefix: "다른 모델",
         bestLabel: "쿠팡 44,890원", bestUrl: "https://link.coupang.com/a/jzVHK2CWwS",
         altLabel: "네이버 오아 65,900원", altUrl: "https://naver.me/xiL483iE"
       }
@@ -332,9 +358,10 @@
             </div>
             <p class="desc">${item.desc}</p>
             <div class="sublink">${item.altPrefix || "다른 몰"}: <a href="${item.altUrl}" target="_blank" rel="noopener noreferrer">${item.altLabel}</a></div>
+            ${item.note ? `<p class="note">⚠ ${item.note}</p>` : ""}
           </div>
           <div class="actions">
-            <span class="badge">${item.badge || "더 저렴한 쪽"}</span>
+            <span class="badge">${item.badge || "대체 상품"}</span>
             <a class="btn" href="${item.bestUrl}" target="_blank" rel="noopener noreferrer">${item.bestLabel}</a>
           </div>
         </article>
