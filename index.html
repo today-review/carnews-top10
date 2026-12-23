@@ -294,7 +294,6 @@
         desc: "차종·연식 확인 필수 · 물기·흙먼지 차단",
         badge: "대체 상품",
         altPrefix: "다른 모델",
-        bestLabel: "쿠팡 76,260원", bestUrl: "https://link.coupang.com/a/jzV1oOQKfl",
         altLabel: "네이버 불스원 94,000원", altUrl: "https://naver.me/xgX6OB3A"
       },
       {
@@ -395,12 +394,14 @@
               <span class="name">${item.name}</span>
             </div>
             <p class="desc">${item.desc}</p>
-            <div class="sublink">${item.altPrefix || "다른 몰"}: <a href="${item.altUrl}" target="_blank" rel="noopener noreferrer">${item.altLabel}</a></div>
+            ${item.bestUrl ? `<div class="sublink">${item.altPrefix || "다른 몰"}: <a href="${item.altUrl}" target="_blank" rel="noopener noreferrer">${item.altLabel}</a></div>` : ""}
             ${item.note ? `<p class="note">⚠ ${item.note}</p>` : ""}
           </div>
           <div class="actions">
             <span class="badge">${item.badge || "대체 상품"}</span>
-            <a class="btn" href="${item.bestUrl}" target="_blank" rel="noopener noreferrer">${item.bestLabel}</a>
+            ${item.bestUrl
+              ? `<a class="btn" href="${item.bestUrl}" target="_blank" rel="noopener noreferrer">${item.bestLabel}</a>`
+              : `<a class="btn" href="${item.altUrl}" target="_blank" rel="noopener noreferrer">${item.altPrefix || "다른 몰"}: ${item.altLabel}</a>`}
           </div>
         </article>
       `).join("");
